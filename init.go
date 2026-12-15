@@ -1,13 +1,16 @@
 package main
 
 import(
+	"context"
 	"os"
 	"errors"
 	"fmt"
+
+	"fileshare/internal/repo"
 )
 
 func HandleInit(){
-	folderName := os.Getenv("FOLDERNAME")
+	folderName := repo.DirName()
 
 	info, err := os.Stat(folderName)
 
@@ -32,5 +35,7 @@ func createSubDir(folderName string){
 		return
 	}
 
-
+	if err := initRepo(context.Background(), os.Stdout); err != nil {
+		fmt.Printf("Failed to initialize: %v\n", err)
+	}
 }

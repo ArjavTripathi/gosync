@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>GoSync reader</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="reader">
+<header class="bar">
+  <a class="icon" href="/" aria-label="All files">&#8592;</a>
+  <h1 id="title">Loading&#8230;</h1>
+  <span id="sync" class="sync" title="Sync status"></span>
+</header>
+<div id="banner" class="banner" hidden>
+  <p id="banner-text"></p>
+  <div class="actions">
+    <button id="banner-jump" class="primary"></button>
+    <button id="banner-stay"></button>
+  </div>
+</div>
+<main id="viewer" class="viewer" tabindex="0"></main>
+<footer class="bar bottom">
+  <button id="prev" class="icon" aria-label="Previous page">&#8249;</button>
+  <form id="goto">
+    <input id="page" inputmode="numeric" pattern="[0-9]*" aria-label="Page number" autocomplete="off">
+    <span id="pages">/ &#8212;</span>
+  </form>
+  <button id="next" class="icon" aria-label="Next page">&#8250;</button>
+  <span class="spacer"></span>
+  <button id="zoom-out" class="icon" aria-label="Zoom out">&#8722;</button>
+  <button id="zoom-in" class="icon" aria-label="Zoom in">+</button>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="/static/viewer.js"></script>
+</body>
+</html>

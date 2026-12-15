@@ -1,0 +1,15 @@
+[Unit]
+Description=GoSync server replica
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+EnvironmentFile=%h/.config/gosync/server.env
+ExecStart=%h/.local/bin/gosync serve -addr :8080 -data %h/gosync-server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
